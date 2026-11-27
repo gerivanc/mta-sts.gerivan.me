@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="cyber">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CSP  meta refresh -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  
+  <!-- Redirecio automatic in 3 s -->
+  <meta http-equiv="refresh" content="3; url=https://url-status.gerivan.me/">
+  
+  <title>MTA-STS · Redirecionando...</title>
+  
+  <!-- Import -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0d001a;
+      --panel: rgba(15, 25, 40, 0.82);
+      --line: rgba(0, 240, 255, 0.22);
+      --text: #e0ffff;
+      --mute: #8ffcff;
+      --primary: #00f0ff;
+      --secondary: #ffcc00;
+      --bgimg: radial-gradient(circle at 10% 20%, rgba(0, 100, 255, .12) 0, transparent 22%), radial-gradient(circle at 90% 80%, rgba(255, 0, 170, .09) 0, transparent 22%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'JetBrains Mono', monospace;
+      background-color: var(--bg);
+      background-image: var(--bgimg);
+      background-attachment: fixed;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 40px;
+      max-width: 600px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(0, 150, 255, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Linha superior decorativa igual à do seu site */
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), #ff00aa);
+      opacity: 0.75;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--primary);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--secondary);
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .info {
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .info strong {
+      color: var(--mute);
+    }
+
+    .loader {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 3px solid var(--line);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #00BFFF, #1E90FF);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 191, 255, 0.6);
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: var(--mute);
+      opacity: 0.7;
+      border-top: 1px dashed var(--line);
+      padding-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="loader"></div>
+    <h1>MTA-STS GATEWAY</h1>
+    <div class="subtitle">Redirecionamento Seguro</div>
+    
+    <div class="info">
+      Este é um subdomínio dedicado exclusivamente para a política de segurança de e-mail <strong>MTA-STS</strong>.<br><br>
+      Você está sendo redirecionado para o painel principal.
+    </div>
+    
+    <!-- Fallback  meta refresh falhe -->
+    <a href="https://url-status.gerivan.me/" class="btn">ACESSAR PAINEL X-RAY</a>
+    
+    <div class="footer">
+      &copy; 2026 gerivan.me · Secured by TLS-RPT &amp; MTA-STS
+    </div>
+  </div>
+</body>
+</html>
