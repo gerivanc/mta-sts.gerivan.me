@@ -1,0 +1,25 @@
+{
+  "name": "MTA-STS · gerivan.me",
+  "short_name": "MTA-STS",
+  "description": "Encrypted mail transport gateway for gerivan.me — MTA-STS (RFC 8461) + TLS-RPT (RFC 8460). Part of the DOMAIN X-RAY · url-status portfolio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d001a",
+  "theme_color": "#0d001a",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
