@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Strict Content Security Policy: only the hashed inline script may run; network access limited to same-origin + DNS-over-HTTPS -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oAa5dTEHIUcIwogeypGMGaR8psk1F2Zt99kmu3VyNPI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://img.shields.io; connect-src 'self' https://cloudflare-dns.com https://dns.google; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oAa5dTEHIUcIwogeypGMGaR8psk1F2Zt99kmu3VyNPI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://img.shields.io; connect-src 'self' https://cloudflare-dns.com https://dns.google; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0d001a">
   <meta name="msapplication-TileColor" content="#0d001a">
@@ -13,6 +13,15 @@
   <meta property="og:description" content="Mail Transfer Agent Strict Transport Security for gerivan.me — RFC 8461 + TLS-RPT RFC 8460.">
   <meta property="og:url" content="https://mta-sts.gerivan.me/">
   <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://mta-sts.gerivan.me/web-app-manifest-512x512.png">
+
+  <!-- ===== Favicon & app icons (files live at the root of /docs) ===== -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="MTA-STS">
+  <link rel="manifest" href="/site.webmanifest">
   <title>MTA-STS · gerivan.me — Encrypted Mail Transport Gateway</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,8 +129,8 @@
     h1.title .glitch::before, h1.title .glitch::after {
       content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; overflow: hidden;
     }
-    h1.title .glitch::before { color: var(--magenta); animation: glitch 3.5s infinite linear alternate-reverse; clip-path: inset(0 0 60% 0); transform: translate(-2px, 0); opacity: .7; }
-    h1.title .glitch::after { color: var(--secondary); animation: glitch 2.7s infinite linear alternate-reverse; clip-path: inset(60% 0 0 0); transform: translate(2px, 0); opacity: .6; }
+    h1.title .glitch::before { color: var(--magenta); animation: glitch 3.5s infinite linear alternate-reverse; clip-path: inset(0 0 60% 0); transform: translate(-2px, 0); opacity: .35; }
+    h1.title .glitch::after { color: var(--secondary); animation: glitch 2.7s infinite linear alternate-reverse; clip-path: inset(60% 0 0 0); transform: translate(2px, 0); opacity: .3; }
     @keyframes glitch {
       0%, 92% { transform: translate(0, 0); }
       93% { transform: translate(-3px, 1px); } 95% { transform: translate(3px, -1px); }
