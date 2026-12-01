@@ -417,7 +417,7 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for the full tex
 <div align="center">
 
 **Gerivan Costa dos Santos**
-*Librarian · Cybersecurity author & developer · Python · C++ · Rust*
+*Librarian · Cybersecurity author & developer · Python · C++ · Java*
 
 [🌐 gerivan.me](https://gerivan.me/) · [🛰️ DOMAIN X-RAY](https://url-status.gerivan.me/) · [💻 GitHub @gerivanc](https://github.com/gerivanc)
 
