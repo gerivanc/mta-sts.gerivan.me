@@ -1,0 +1,16 @@
+# Configuration for the issue template chooser in MTA-STS · gerivan.me.
+# Disables blank issues to ensure users select a template.
+# Issue templates (bug_report.md, issue_template.md) are discovered automatically
+# from their YAML front matter; this file only adds contact links.
+
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (private report)
+    url: https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/SECURITY.md
+    about: Do not open a public issue for security problems. Follow the security policy to report them privately.
+  - name: Audit any domain with DOMAIN X-RAY
+    url: https://url-status.gerivan.me/
+    about: Check MTA-STS, TLS-RPT, SPF, DKIM, DMARC, DNSSEC and CAA for any domain.
+  - name: General Questions or Support
+    url: mailto:ask@gerivan.me
+    about: Contact the maintainer for questions or support.
