@@ -47,8 +47,14 @@
 14. [How to verify it yourself](#-how-to-verify-it-yourself)
 15. [Roadmap](#-roadmap)
 16. [🛰️ DOMAIN X-RAY · url-status](#️-domain-x-ray--url-status)
-17. [References](#-references)
-18. [License & author](#-license--author)
+17. [📊 MTA-STS Calculation Methodology](#-mta-sts-calculation-methodology)
+18. [🤝 Contributing](#-contributing)
+19. [📝 Release Notes](#-release-notes)
+20. [📢 Reporting Issues](#-reporting-issues)
+21. [🛡️ Security](#️-security)
+22. [📅 Changelog](#-changelog)
+23. [References](#-references)
+24. [License & author](#-license--author)
 
 ---
 
@@ -60,7 +66,7 @@ The policy is a small text file. Mail servers anywhere in the world (Gmail, Outl
 
 > 🛡️ *"When you deliver mail to me, use **TLS encryption**. Connect **only** to these approved mail servers. They must present a **valid certificate**. Remember this rule for a set period of time."*
 
-The repository also contains a small **gateway page** (`index.html`). Anyone who opens [`https://mta-sts.gerivan.me/`](https://mta-sts.gerivan.me/) in a browser sees a cyber-styled notice instead of an empty 404, then gets redirected to the [**🛰️ DOMAIN X-RAY · url-status**](https://url-status.gerivan.me/) dashboard. That dashboard is the tool that audited this domain and helped drive its security grade to **A+**.
+The repository also contains a small **gateway page** (`index.html`). Anyone who opens [`https://mta-sts.gerivan.me/`](https://mta-sts.gerivan.me/) in a browser sees a cyber-styled page that tells the story behind the policy and checks it live, instead of an empty 404, with links to the [**🛰️ DOMAIN X-RAY · url-status**](https://url-status.gerivan.me/) dashboard (<kbd>Shift</kbd>+<kbd>X</kbd>). That dashboard is the tool that audited this domain and helped drive its security grade to **A+**.
 
 ---
 
@@ -303,19 +309,33 @@ The last point, to reach 100/100, would be **BIMI**. That requires a registered 
 
 ```
 mta-sts.gerivan.me/
-├── .github/                    # Repository automation / workflows
+├── .github/
+│   ├── ISSUE_TEMPLATE/         # Bug report, general issue and template chooser
+│   └── workflows/              # Repository automation
 ├── docs/                       # 📢 GitHub Pages publishing source
 │   ├── .nojekyll               # Disables Jekyll so ".well-known" is NOT ignored
 │   ├── .well-known/
 │   │   └── mta-sts.txt         # 🔐 THE policy read by mail servers worldwide
+│   ├── fonts/                  # Self-hosted Orbitron + JetBrains Mono (SIL OFL)
 │   ├── CNAME                   # Custom domain: mta-sts.gerivan.me
-│   └── index.html              # 🛰️ Cyber gateway page → redirects to url-status
+│   ├── index.html              # 🛰️ Gateway page (generated, do not edit)
+│   └── site.webmanifest        # Web app manifest + icons
+├── src/
+│   ├── index.src.html          # Gateway page source (edit this one)
+│   └── build.py                # Rebuilds docs/index.html and its CSP hashes
+├── CHANGELOG.md                # History of changes (Keep a Changelog + SemVer)
+├── CONTRIBUTING.md             # How to contribute
 ├── LICENSE                     # MIT License
-└── README.md                   # You are here
+├── MTA-STSCALCULATION.md       # Calculation methodology (id, max_age, X-Ray grade)
+├── README.md                   # You are here
+├── RELEASE.md                  # Release notes and release checklist
+└── SECURITY.md                 # Security policy and private reporting
 ```
 
 ### 🛰️ The gateway page (`docs/index.html`)
-Opening the root of the subdomain shows a page in the **cyber visual identity** of the portfolio: dark background, cyan neon, Orbitron and JetBrains Mono fonts. It redirects to the DOMAIN X-RAY dashboard after a few seconds and includes a fallback button. It keeps a **strict Content Security Policy**: no scripts at all, `default-src 'none'`, `base-uri 'none'`, `form-action 'none'` and `no-referrer`. The redirect uses a meta refresh instead of JavaScript, so the page has no executable attack surface.
+Opening the root of the subdomain shows a page in the **cyber visual identity** of the portfolio: dark background, cyan neon, Orbitron and JetBrains Mono fonts, with cyber and light themes. It explains the attack MTA-STS stops, runs a **Live check** of the policy, the `_mta-sts` and `_smtp._tls` records and the MX hosts, and links to the DOMAIN X-RAY dashboard.
+
+It keeps a **strict, hash-pinned Content Security Policy**: `default-src 'none'`, scripts and styles allowed only by their `sha256` hash, `connect-src` limited to the page itself and the DNS-over-HTTPS resolvers `cloudflare-dns.com` and `dns.google`, `base-uri 'none'` and `form-action 'none'`. Fonts and icons are self-hosted; there are no analytics, cookies or CDNs. The page is generated from `src/index.src.html` by `src/build.py`, which recomputes the hashes.
 
 ---
 
@@ -371,7 +391,7 @@ dig +short MX gerivan.me
 
 - [x] Publish the MTA-STS policy in `testing` mode
 - [x] Unify the TLS-RPT record for multiple mailboxes
-- [x] Secure gateway page with strict CSP and redirect to DOMAIN X-RAY
+- [x] Secure gateway page with strict CSP, live check and link to DOMAIN X-RAY
 - [ ] Monitor TLS-RPT reports for several weeks with zero failures
 - [ ] Promote the policy to **`mode: enforce`** and bump the DNS `id`
 - [ ] Raise `max_age` to **604800** (1 week) or more for stronger caching protection
@@ -387,7 +407,7 @@ dig +short MX gerivan.me
 |:---:|:---|
 | 🛰️ | **[DOMAIN X-RAY · url-status](https://url-status.gerivan.me/)**: the live dashboard |
 | 💻 | **[github.com/gerivanc/url-status](https://github.com/gerivanc/url-status)**: the source code |
-| 🔐 | **[mta-sts.gerivan.me](https://mta-sts.gerivan.me/)**: this policy host (redirects to the dashboard) |
+| 🔐 | **[mta-sts.gerivan.me](https://mta-sts.gerivan.me/)**: this policy host and its gateway page |
 
 </div>
 
@@ -396,6 +416,47 @@ dig +short MX gerivan.me
 It is the tool that found every gap in `gerivan.me` and measured every fix, all the way to **A+**. This repository exists because DOMAIN X-RAY pointed out that MTA-STS was missing.
 
 > 🧭 *Audit with DOMAIN X-RAY → fix → scan again. Security you can measure.*
+
+---
+
+## 📊 MTA-STS Calculation Methodology
+
+The numbers behind this deployment:
+1. the policy `id` (`YYYYMMDDnn`, changed every time the policy file changes);
+2. the `max_age` cache window (24 hours today, 7 days planned);
+3. how a sender matches the MX hosts and what each `mode` does on failure;
+4. the TLS-RPT failure-rate rule for moving from `testing` to `enforce`;
+5. how MTA-STS and TLS-RPT add ≈ 3.5 points to the DOMAIN X-RAY grade, up to **A+ · 99/100**.
+
+See the [MTA-STSCALCULATION.md](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/MTA-STSCALCULATION.md) for details.
+
+---
+
+## 🤝 Contributing
+Contributions are welcome! Please follow the guidelines in [CONTRIBUTING.md](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/CONTRIBUTING.md).
+
+---
+
+## 📝 Release Notes
+See the [RELEASE.md](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/RELEASE.md) for the current release notes and the checklist for publishing a policy change.
+
+---
+
+## 📢 Reporting Issues
+To report a bug, suggest an improvement or ask a question:
+1. Go to the [Issues tab](https://github.com/gerivanc/mta-sts.gerivan.me/issues).
+2. Click **New issue**.
+3. Choose [**Bug Report**](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/.github/ISSUE_TEMPLATE/bug_report.md) or [**General Issue**](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/.github/ISSUE_TEMPLATE/issue_template.md).
+
+---
+
+## 🛡️ Security
+For security vulnerabilities, follow the process in [SECURITY.md](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/SECURITY.md) instead of opening a public issue.
+
+---
+
+## 📅 Changelog
+See the [CHANGELOG.md](https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/CHANGELOG.md) for a detailed history of changes to this project.
 
 ---
 
