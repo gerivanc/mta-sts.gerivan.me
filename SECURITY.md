@@ -67,7 +67,7 @@ To keep the MTA-STS deployment of `gerivan.me` (or your own) safe:
 - **Self-hosted fonts** (Orbitron and JetBrains Mono, SIL Open Font License) in `docs/fonts/`.
 - **Report addresses are masked**: TLS-RPT `mailto:` addresses shown by the live check are displayed as `mailto:…@`.
 - The only data stored in the browser is the theme preference (`localStorage`).
-- **Security contact file**: a `/.well-known/security.txt` (RFC 9116) pointing to this policy is prepared and will be published with the next release.
+- **Security contact file**: [`/.well-known/security.txt`](https://mta-sts.gerivan.me/.well-known/security.txt) (RFC 9116) points to this policy.
 
 ---
 
