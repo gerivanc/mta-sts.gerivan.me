@@ -451,7 +451,18 @@
     .motto { display: inline-block; border: 1px solid var(--line); border-radius: 12px; padding: 12px 22px; margin: 16px 0; font-family: 'Orbitron', sans-serif; letter-spacing: 1.5px; font-size: 12.5px; color: var(--primary); text-shadow: var(--glow); background: var(--panel); }
     .kbd { display: inline-block; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; font-size: 11px; color: var(--secondary); }
     .foot-keys { margin-top: 8px; color: var(--dim); }
-    .foot-links { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    /* footer · License, Ecosystem, Legal (same pattern as gerivan.me / STRUCTURA) */
+    .foot-tag { margin: 0 0 6px; color: var(--secondary); font-size: 14px; letter-spacing: .5px; }
+    .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 22px 0 0; padding: 26px 0; border-block: 1px solid var(--line); text-align: left; font-size: 15px; }
+    .foot-h { margin: 0 0 .8rem; font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .foot-grid p { margin: 0; color: var(--text); line-height: 1.7; }
+    .foot-grid p + .foot-h { margin-top: 1.6rem; }
+    .foot-grid p a, .foot-sat a { text-decoration: underline; text-underline-offset: 3px; }
+    .foot-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+    .foot-sat { margin: 22px auto 0; max-width: 860px; color: var(--text); font-size: 15.5px; line-height: 1.7; text-wrap: balance; }
+    .foot-sat a { font-weight: 700; }
+    .foot-copy { margin: 10px 0 0; color: var(--mute); font-size: 14px; }
+    @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
 
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s; }
     .reveal.in { opacity: 1; transform: none; }
@@ -1001,14 +1012,15 @@
   <footer>
     <div class="wrap">
       <div class="motto">Code with purpose. Build with passion. Share with the world.</div>
-      <p>© <span id="year">2026</span> <b>Gerivan Costa dos Santos</b> · <a href="https://gerivan.me/" rel="noopener noreferrer">gerivan.me</a> · MIT License · <i>Secured by MTA-STS &amp; TLS-RPT</i> 🔐</p>
-      <p class="foot-keys"><span class="kbd">R</span> re-run checks · <span class="kbd">T</span> toggle theme · <span class="kbd">⇧</span>+<span class="kbd">X</span> open X-Ray</p>
-      <div class="foot-links">
-        <a href="https://gerivan.me/" rel="noopener noreferrer">⟵ Return to base · gerivan.me</a>
-        <a href="https://url-status.gerivan.me/#NS/gerivan.me" rel="noopener noreferrer">🛰️ Domain X-Ray &amp; DNS Status</a>
-        <a href="https://github.com/gerivanc" rel="noopener noreferrer">💻 GitHub @gerivanc</a>
-        <a href="/.well-known/security.txt">🚨 security.txt</a>
+      <p class="foot-tag"><i>Secured by MTA-STS &amp; TLS-RPT</i> 🔐</p>
+      <div class="foot-grid">
+        <div><h2 class="foot-h">License</h2><p>This repository is licensed under the <a href="https://github.com/gerivanc/mta-sts.gerivan.me/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>.</p><h2 class="foot-h">Ecosystem</h2><p><a href="https://gerivan.me/" rel="noopener noreferrer">gerivan.me</a> · <a href="https://github.com/gerivanc" rel="noopener noreferrer">@gerivanc</a> · <a href="https://github.com/structura01" rel="noopener noreferrer">@structura01</a> · <a href="https://structura01.github.io/structura/index.html" rel="noopener noreferrer">STRUCTURA</a></p></div>
+        <nav aria-label="Legal"><h2 class="foot-h">Legal</h2><ul class="foot-list"><li><a href="https://gerivan.me/privacy.html?lang=en" rel="noopener noreferrer">🔒 Privacy Policy</a></li><li><a href="https://gerivan.me/terms.html?lang=en" rel="noopener noreferrer">📄 Terms of Use</a></li><li><a href="https://gerivan.me/code-of-conduct.html?lang=en" rel="noopener noreferrer">🤝 Code of Conduct</a></li><li><a href="/.well-known/security.txt">🚨 security.txt</a></li></ul></nav>
+        <nav aria-label="Explore"><h2 class="foot-h">Explore</h2><ul class="foot-list"><li><a href="https://gerivan.me/" rel="noopener noreferrer">⟵ Return to base · gerivan.me</a></li><li><a href="https://url-status.gerivan.me/#NS/gerivan.me" rel="noopener noreferrer">🛰️ Domain X-Ray &amp; DNS Status</a></li><li><a href="https://github.com/gerivanc" rel="noopener noreferrer">💻 GitHub @gerivanc</a></li><li><a href="https://github.com/gerivanc/mta-sts.gerivan.me" rel="noopener noreferrer">💾 Source code</a></li></ul></nav>
       </div>
+      <p class="foot-sat">🛰️ This project <a href="https://gerivan.me/" rel="noopener noreferrer">gerivan.me</a> · <a href="https://github.com/gerivanc" rel="noopener noreferrer">@gerivanc</a> is a Satellite of the Ecosystem in Orbit <a href="https://structura01.github.io/structura/index.html" rel="noopener noreferrer">STRUCTURA</a> · <a href="https://github.com/structura01" rel="noopener noreferrer">@structura01</a> · Site: <a href="https://structura01.github.io/structura/index.html" rel="noopener noreferrer">structura01.github.io/structura</a></p>
+      <p class="foot-copy">© <span id="year">2026</span> STRUCTURA · GERIVAN COSTA DOS SANTOS · All rights reserved</p>
+      <p class="foot-keys"><span class="kbd">R</span> re-run checks · <span class="kbd">T</span> toggle theme · <span class="kbd">⇧</span>+<span class="kbd">X</span> open X-Ray</p>
     </div>
   </footer>
 
