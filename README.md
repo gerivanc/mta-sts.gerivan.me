@@ -482,7 +482,7 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for the full tex
 
 [🌐 gerivan.me](https://gerivan.me/) · [🛰️ DOMAIN X-RAY](https://url-status.gerivan.me/) · [💻 GitHub @gerivanc](https://github.com/gerivanc)
 
-🛰️ This project [gerivan.me](https://gerivan.me/) · [@gerivanc](https://github.com/gerivanc) is a Satellite of the Ecosystem in Orbit [STRUCTURA](https://structura01.github.io/structura/index.html) · [@structura01](https://github.com/structura01)
+🛰️ This project [gerivan.me](https://gerivan.me/) · [@gerivanc](https://github.com/gerivanc) is the Core of the Ecosystem · [STRUCTURA](https://structura01.github.io/structura/index.html) · [@structura01](https://github.com/structura01) is its Satellite in orbit
 
 **© 2026 STRUCTURA · GERIVAN COSTA DOS SANTOS · All rights reserved** · *Secured by MTA-STS & TLS-RPT* 🔐
 
