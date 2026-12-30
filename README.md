@@ -6,7 +6,7 @@
 
 [![Protocol](https://img.shields.io/badge/Protocol-MTA--STS%20(RFC%208461)-00ffff?style=for-the-badge&labelColor=0d001a)](https://datatracker.ietf.org/doc/html/rfc8461)
 [![Reporting](https://img.shields.io/badge/Reporting-TLS--RPT%20(RFC%208460)-ffcc00?style=for-the-badge&labelColor=0d001a)](https://datatracker.ietf.org/doc/html/rfc8460)
-[![Policy](https://img.shields.io/badge/Policy%20Mode-testing-ff00aa?style=for-the-badge&labelColor=0d001a)](#-the-policy-file)
+[![Policy](https://img.shields.io/badge/Policy%20Mode-enforce-00ff9d?style=for-the-badge&labelColor=0d001a)](#-the-policy-file)
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffcc00?style=for-the-badge&labelColor=0d001a)](LICENSE)
 [![Hosted on](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-00ffff?style=for-the-badge&logo=github&labelColor=0d001a)](https://mta-sts.gerivan.me/)
 [![Domain X-Ray](https://img.shields.io/badge/Domain%20X--Ray-A%2B%20·%2099%2F100-00ff9d?style=for-the-badge&labelColor=0d001a)](https://url-status.gerivan.me/)
@@ -157,7 +157,7 @@ Published at [`/.well-known/mta-sts.txt`](https://mta-sts.gerivan.me/.well-known
 
 ```text
 version: STSv1
-mode: testing
+mode: enforce
 mx: mail.protonmail.ch
 mx: mailsec.protonmail.ch
 max_age: 86400
@@ -166,7 +166,7 @@ max_age: 86400
 | Field | Value | Meaning |
 |---|---|---|
 | `version` | `STSv1` | The only MTA-STS version defined so far. |
-| `mode` | `testing` | Senders **report** failures but still deliver. This is the safe first step for watching real traffic before closing the door. |
+| `mode` | `enforce` | Senders **refuse** delivery when TLS, the certificate or the MX check fails, and report it. Active since **2026-12-30**, after 33 days in `testing` with the DNS and MX records matching the policy. |
 | `mx` | `mail.protonmail.ch` | Primary mail exchanger authorized for `@gerivan.me` (Proton Mail). |
 | `mx` | `mailsec.protonmail.ch` | Secondary/backup mail exchanger (Proton Mail). |
 | `max_age` | `86400` | Senders cache this policy for **24 hours** (86,400 seconds). |
@@ -176,8 +176,8 @@ max_age: 86400
 | Mode | Behavior | When to use |
 |---|---|---|
 | `none` | Policy withdrawn. Senders forget it. | Retiring MTA-STS cleanly. |
-| `testing` ← **current** | Deliver even on failure, but **report** it via TLS-RPT. | Observation phase: confirm nothing legitimate breaks. |
-| `enforce` | **Refuse** delivery if TLS or certificate validation fails. | Full protection against downgrade and MITM attacks. |
+| `testing` | Deliver even on failure, but **report** it via TLS-RPT. | Observation phase: confirm nothing legitimate breaks (used here from 2026-11-27 to 2026-12-30). |
+| `enforce` ← **current** | **Refuse** delivery if TLS or certificate validation fails. | Full protection against downgrade and MITM attacks. |
 
 ---
 
@@ -187,7 +187,7 @@ Configured at the DNS provider (Porkbun) for `gerivan.me`:
 
 | Type | Host | Value | Purpose |
 |---|---|---|---|
-| `TXT` | `_mta-sts.gerivan.me` | `v=STSv1; id=2026112701` | **Discovery record**: announces that a policy exists. The `id` must change every time the policy file changes, which tells senders to download it again. |
+| `TXT` | `_mta-sts.gerivan.me` | `v=STSv1; id=2026123001` | **Discovery record**: announces that a policy exists. The `id` must change every time the policy file changes, which tells senders to download it again. |
 | `CNAME` | `mta-sts.gerivan.me` | `gerivanc.github.io` | Points the policy host to **GitHub Pages**, which serves the file over HTTPS. |
 | `TXT` | `_smtp._tls.gerivan.me` | `v=TLSRPTv1; rua=mailto:…@gerivan.me, mailto:…@gerivan.me` | **TLS-RPT**: where to send daily reports about TLS delivery successes and failures. |
 
@@ -203,7 +203,7 @@ MTA-STS without reporting would be like a smoke detector with no alarm. **TLS-RP
 - ❌ how many failed, and **why** (expired certificate, hostname mismatch, MX not in policy, STARTTLS not offered…);
 - 🌍 which sending infrastructure saw the problem.
 
-These reports make the move from `testing` to `enforce` a **decision based on evidence**: when the reports show zero failures for some weeks, the door can be locked.
+These reports make the move from `testing` to `enforce` a **decision based on evidence**: when the reports show zero failures for some weeks, the door can be locked. For `gerivan.me`, that door was locked on **2026-12-30**.
 
 > ⚠️ **One record only.** The TLS-RPT TXT record must exist **once** per name. Two separate `_smtp._tls` TXT records are ambiguous, and receivers may ignore them. Several report addresses go **inside a single record**, separated by commas, each with its own `mailto:` prefix.
 
@@ -283,7 +283,7 @@ This entire control runs on a **free GitHub Pages site**, two DNS records and on
 | **SPF** `-all` | ✅ Hardened | Unauthorized servers sending as `@gerivan.me` |
 | **DKIM** (Proton) | ✅ Active, weak 1024-bit key removed | Message tampering and forgery |
 | **DMARC** `p=reject` | ✅ Maximum policy | Domain spoofing and phishing in my name |
-| **MTA-STS** | ✅ Published (`testing`) | STARTTLS downgrade, MITM, rogue MX |
+| **MTA-STS** | ✅ Enforced (`enforce`) | STARTTLS downgrade, MITM, rogue MX |
 | **TLS-RPT** | ✅ Unified single record | Silent transport failures |
 | **DNSSEC** | ✅ Chain validated | DNS cache poisoning and forged answers |
 | **CAA** | ✅ Restricted to Let's Encrypt | Unauthorized certificate issuance |
@@ -359,14 +359,14 @@ Publishing a file inside a **dot-folder** on GitHub Pages has pitfalls. These no
 **1. Discovery record (DNS):**
 ```bash
 dig +short TXT _mta-sts.gerivan.me
-# "v=STSv1; id=2026112701"
+# "v=STSv1; id=2026123001"
 ```
 
 **2. Policy file (HTTPS):**
 ```bash
 curl -s https://mta-sts.gerivan.me/.well-known/mta-sts.txt
 # version: STSv1
-# mode: testing
+# mode: enforce
 # mx: mail.protonmail.ch
 # mx: mailsec.protonmail.ch
 # max_age: 86400
@@ -392,8 +392,8 @@ dig +short MX gerivan.me
 - [x] Publish the MTA-STS policy in `testing` mode
 - [x] Unify the TLS-RPT record for multiple mailboxes
 - [x] Secure gateway page with strict CSP, live check and link to DOMAIN X-RAY
-- [ ] Monitor TLS-RPT reports for several weeks with zero failures
-- [ ] Promote the policy to **`mode: enforce`** and bump the DNS `id`
+- [x] Observe the policy in `testing` for several weeks (33 days: 2026-11-27 → 2026-12-30)
+- [x] Promote the policy to **`mode: enforce`** and bump the DNS `id` (2026-12-30)
 - [ ] Raise `max_age` to **604800** (1 week) or more for stronger caching protection
 - [ ] Evaluate **BIMI** for the last point to 100/100
 

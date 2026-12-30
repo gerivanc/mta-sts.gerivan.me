@@ -40,8 +40,9 @@ The following versions of **MTA-STS · gerivan.me** are currently supported with
 
 | Version | Supported          | End-of-Life Date          |
 |---------|--------------------|---------------------------|
-| 1.2.0   | :white_check_mark: | TBD (Est. December 2027)  |
-| 1.1.0   | :white_check_mark: | Superseded by 1.2.0 — the policy and the gateway page are identical; only the documentation changed |
+| 2.0.0   | :white_check_mark: | TBD (Est. December 2027)  |
+| 1.2.0   | :x:                | Superseded by 2.0.0 — the policy moved from `testing` to `enforce` |
+| 1.1.0   | :x:                | Superseded by 1.2.0 |
 | < 1.1.0 | :x:                | -                         |
 
 Only the **live site** matters in practice: [mta-sts.gerivan.me](https://mta-sts.gerivan.me/) always serves the `main` branch, and mail servers always fetch the current policy. Version 1.0.0 (the first gateway page, with a plain meta refresh) is no longer served.
@@ -53,7 +54,7 @@ Only the **live site** matters in practice: [mta-sts.gerivan.me](https://mta-sts
 To keep the MTA-STS deployment of `gerivan.me` (or your own) safe:
 - **Bump the DNS `id`** in `_mta-sts.gerivan.me` every time `mta-sts.txt` changes. Without a new `id`, senders keep the cached policy until `max_age` expires.
 - **Keep the `mx:` lines in sync with the real MX records.** In `enforce` mode, a mail host missing from the policy will have its mail refused.
-- **Stay in `testing` mode until TLS-RPT reports show zero failures** for several weeks, then move to `enforce` and raise `max_age` (604800 or more).
+- **Use `testing` only as an observation phase** (here: 33 days, 2026-11-27 → 2026-12-30), then move to `enforce` — the current mode of `gerivan.me` since 2026-12-30 — and later raise `max_age` (604800 or more). In `enforce`, a mistake in the `mx:` lines blocks real mail, so check them against `dig MX` before every change.
 - **Publish only one TLS-RPT record** (`_smtp._tls`), with several `mailto:` addresses separated by commas.
 - **Edit `src/index.src.html`, never `docs/index.html`**, and rebuild with `python3 src/build.py`, so the CSP `sha256` hashes always match the inline code.
 - Keep the domain protected by **DNSSEC** and **CAA**, and protect the registrar, DNS and GitHub accounts with **FIDO2 security keys or 2FA**: whoever controls them controls the policy.

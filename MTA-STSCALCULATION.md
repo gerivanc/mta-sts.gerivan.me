@@ -15,8 +15,8 @@ This project uses a date stamp plus a daily counter:
 ```text
 id = YYYYMMDD + nn          (nn = 01, 02, … for each change on the same day)
 
-2026112701  →  2026-11-27, first revision of the day   (current)
-2026121501  →  example of the next revision
+2026112701  →  2026-11-27, first revision of the day   (mode: testing)
+2026123001  →  2026-12-30, first revision of the day   (mode: enforce · current)
 ```
 
 | Property | Value |
@@ -45,7 +45,7 @@ The cache window works in both directions:
 | **Protection**: how long a known policy survives an attacker who blocks or forges DNS / the policy host | up to 24 h | up to 7 days |
 | **Change delay**: worst case for a sender that misses the new `id` to keep using an old policy | up to 24 h | up to 7 days |
 
-A short value is safer while the policy is in `testing`; a longer one gives stronger protection once it is in `enforce` and stable.
+A short value is safer while the policy is in `testing` or has just moved to `enforce` (the case of `gerivan.me` since 2026-12-30); a longer one gives stronger protection once `enforce` is stable.
 
 ---
 
@@ -62,7 +62,7 @@ allowed = (MX host matches an "mx:" line of the policy)
 - **Matching** is by exact host name, or by a wildcard such as `*.example.com`, which covers exactly one label on the left (RFC 8461 §4.1).
 - The current policy lists `mail.protonmail.ch` and `mailsec.protonmail.ch`, which must match the MX records of `gerivan.me`.
 
-| `allowed` | `mode: testing` (current) | `mode: enforce` |
+| `allowed` | `mode: testing` (2026-11-27 → 2026-12-30) | `mode: enforce` (current) |
 |---|---|---|
 | true | deliver over TLS | deliver over TLS |
 | false | deliver anyway, **report** via TLS-RPT | **do not deliver** to that host, report via TLS-RPT |
@@ -84,6 +84,8 @@ The rule this project follows before moving to `enforce`:
 3. then publish `mode: enforce`, bump the `id` and, after another stable period, raise `max_age` to `604800`.
 
 The move to `enforce` changes what senders do with failures, so it is released as a **MAJOR** version (2.0.0).
+
+**Applied to gerivan.me:** the policy stayed in `testing` for **33 days** (2026-11-27 → 2026-12-30), the MX records matched the `mx:` lines, and `mode: enforce` went live on **2026-12-30** with `id=2026123001` ([v2.0.0](https://github.com/gerivanc/mta-sts.gerivan.me/releases/tag/v2.0.0)). The next step is raising `max_age` to `604800`.
 
 ---
 

@@ -16,9 +16,24 @@ All notable changes to the 🔐 **MTA-STS · gerivan.me** project are documented
 ## [Unreleased]
 
 ### Planned
-- Publish `docs/.well-known/security.txt` (RFC 9116) once the contact address is confirmed.
-- Monitor TLS-RPT reports; after several weeks with zero failures, move the policy to `mode: enforce`, raise `max_age` to `604800` and bump the DNS `id` (this will be **2.0.0**).
+- After a stable period in `enforce`, raise `max_age` to `604800` (7 days) and bump the DNS `id`.
 - Remove the starter workflows `.github/workflows/blank.yml` and `manual.yml`, which only print sample messages.
+
+---
+
+## [2.0.0] - 2026-12-30
+
+**Policy `id`:** `2026123001` · **Mode:** `enforce`
+
+### Changed
+- **Policy promoted from `testing` to `enforce`** in `docs/.well-known/mta-sts.txt`, after 33 days in `testing` (2026-11-27 → 2026-12-30) with the MX records of `gerivan.me` matching the `mx:` lines. Senders now **refuse** delivery when TLS, the certificate or the MX check fails, and report it through TLS-RPT. `max_age` stays at `86400` for now.
+- DNS discovery record `_mta-sts.gerivan.me` moved to `v=STSv1; id=2026123001`, published only after the new policy file was live.
+- Gateway page: policy mode chip, policy file and table, the **CURRENT** badge (now on ENFORCE), the flowchart scenario labels, the email defense pillar and the roadmap now show `enforce`; the Live check reports `ENFORCE · EXPECTED` and treats `testing` as a warning.
+- `README.md`, `RELEASE.md`, `SECURITY.md` and `MTA-STSCALCULATION.md` describe `enforce` as the current mode.
+- Footer of the page and README follow the ecosystem standard: @gerivanc is the Core, STRUCTURA its satellite; the "Code with purpose…" motto was removed.
+
+### Added
+- `/.well-known/security.txt` (RFC 9116), published on 2026-12-19.
 
 ---
 
@@ -78,7 +93,8 @@ All notable changes to the 🔐 **MTA-STS · gerivan.me** project are documented
 
 ---
 
-[Unreleased]: https://github.com/gerivanc/mta-sts.gerivan.me/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/gerivanc/mta-sts.gerivan.me/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/gerivanc/mta-sts.gerivan.me/compare/v1.2.0...v2.0.0
 [1.2.0]: https://github.com/gerivanc/mta-sts.gerivan.me/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/gerivanc/mta-sts.gerivan.me/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/gerivanc/mta-sts.gerivan.me/releases/tag/v1.0.0
